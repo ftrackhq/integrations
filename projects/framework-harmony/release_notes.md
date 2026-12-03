@@ -4,6 +4,8 @@
 ## v26.7.0rc2
 2026-08-11
 
+* [fix] Clicking the ftrack Open/Publish menu, toolbar or shortcut now actually opens the dialog. The menu actions target top-level `launch_open`/`launch_publish` functions in configure.js (which Harmony's ScriptManager can resolve) instead of dynamically assigned callbacks, and the action string now uses the absolute path to configure.js (Harmony does not resolve a relative `./configure.js`); the launch functions read the tool list from the persisted launcher JSON and send the run-dialog event. The `TB_sceneOpened`/`TB_sceneCreated` hooks no longer leak `__packageFolder__` as an un-scoped global that forced later configure.js evaluations down the package-load branch.
+* [fix] Log the full traceback when running a tool/dialog fails. The run-dialog dispatch runs inside a Qt socket slot where PySide swallows exceptions, so a failure previously left no trace and no window; the standalone process now catches and logs it while still replying to Harmony.
 * [fix] Encoding a reviewable on macOS no longer crashes with `cannot import name 'darwin' from 'pyffmpeg.static.bin.darwin'`. pyffmpeg ships one ffmpeg binary per OS wheel, but the Connect plugin was built only on Linux, so macOS and Windows users received the Linux wheel with no matching ffmpeg payload. The plugin is now built per OS (Windows + macOS, following the framework-blender pattern) so each archive bundles the pyffmpeg wheel for its own platform.
 
 
@@ -35,4 +37,3 @@
 ## v24.6.0rc1
 
 * [feat] Initial release. Not building on CI; still needs an update of all libraries.
-
